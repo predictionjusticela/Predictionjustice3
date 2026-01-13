@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Justice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Agency FB', 'Arial Narrow', Arial, sans-serif;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.4;
+            letter-spacing: 0.5px;
+        }
+
+        main {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .question-block {
+            margin-bottom: 4rem;
+            padding-bottom: 4rem;
+            border-bottom: 1px solid #333;
+        }
+
+        .question-block:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.5rem;
+            color: #999;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .response-form {
+            margin-top: 2rem;
+        }
+
+        .response-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            display: block;
+            color: #999;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .response-btn {
+            flex: 1;
+            padding: 1.2rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background-color: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .response-btn:hover {
+            background-color: #fff;
+            color: #000;
+        }
+
+        .response-btn.selected {
+            background-color: #fff;
+            color: #000;
+        }
+
+        .registry-section {
+            margin-top: 5rem;
+            padding-top: 3rem;
+            border-top: 2px solid #fff;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .registry-text {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            color: #999;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"] {
+            width: 100%;
+            padding: 1rem;
+            background-color: transparent;
+            border: 2px solid #fff;
+            color: #fff;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        input[type="text"]::placeholder,
+        input[type="email"]::placeholder,
+        input[type="tel"]::placeholder {
+            color: #666;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.5rem;
+            font-size: 1rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            background-color: #fff;
+            color: #000;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background-color: #d72638;
+            color: #fff;
+        }
+
+        .submit-btn:disabled {
+            background-color: #333;
+            color: #666;
+            cursor: not-allowed;
+        }
+
+        .confirmation {
+            display: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 2rem;
+            padding: 2rem;
+            border: 2px solid #fff;
+        }
+
+        details {
+            margin-top: 5rem;
+            border-top: 1px solid #333;
+            padding-top: 3rem;
+        }
+
+        summary {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            list-style: none;
+            color: #999;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details[open] summary {
+            margin-bottom: 3rem;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            margin-top: 2rem;
+        }
+
+        details p {
+            font-size: 0.95rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .donate-btn {
+            width: 100%;
+            padding: 1.5rem;
+            font-size: 1rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            background-color: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            margin-top: 3rem;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .donate-btn:hover {
+            background-color: #fff;
+            color: #000;
+        }
+
+        .social-links {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid #333;
+            text-align: center;
+        }
+
+        .social-links h3 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.5rem;
+            color: #999;
+        }
+
+        .social-grid {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: #fff;
+            padding: 1rem;
+            border: 2px solid #333;
+            min-width: 150px;
+            transition: all 0.2s;
+        }
+
+        .social-link:hover {
+            border-color: #fff;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .social-platform {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #999;
+        }
+
+        .social-handle {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .admin-link {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 1px solid #333;
+            background-color: #000;
+        }
+
+        .admin-link:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 3rem 2rem;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .close-btn {
+            font-size: 2rem;
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .stats-grid {
+            display: grid;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            border: 2px solid #fff;
+            padding: 2rem;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #999;
+            margin-bottom: 1rem;
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 900;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #333;
+            font-size: 0.9rem;
+        }
+
+        .data-table th {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.75rem;
+            color: #999;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 3rem 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .social-grid {
+                gap: 1rem;
+            }
+
+            .social-link {
+                min-width: 120px;
+                padding: 0.75rem;
+            }
+
+            .admin-link {
+                bottom: 10px;
+                right: 10px;
+                font-size: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Prediction Justice</h1>
+
+        <!-- QUESTION 1 -->
+        <div class="question-block">
+            <h2>Question 1 (Will):</h2>
+            <div class="question-text">
+                By December 31, 2033, <strong>has</strong> Louisiana vacated or commuted the sentences of all individuals convicted by non-unanimous juries prior to 2019?
+            </div>
+            
+            <div class="response-form">
+                <span class="response-label">Your Answer:</span>
+                <div class="button-group">
+                    <button class="response-btn" data-question="1" data-answer="yes">Yes</button>
+                    <button class="response-btn" data-question="1" data-answer="no">No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 2 -->
+        <div class="question-block">
+            <h2>Question 2 (Should):</h2>
+            <div class="question-text">
+                By December 31, 2033, <strong>should</strong> a governor of Louisiana vacate or commute the sentences of all individuals convicted by non-unanimous juries prior to 2019?
+            </div>
+            
+            <div class="response-form">
+                <span class="response-label">Your Answer:</span>
+                <div class="button-group">
+                    <button class="response-btn" data-question="2" data-answer="yes">Yes</button>
+                    <button class="response-btn" data-question="2" data-answer="no">No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- REGISTRY SECTION -->
+        <div class="registry-section">
+            <h3>Join the Registry</h3>
+            <div class="registry-text">
+                If you believe the answer to Question 2 is <strong>"Yes,"</strong> add your information below.
+            </div>
+            <form id="registryForm">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn" disabled>I Believe The Governor Should Act</button>
+            </form>
+            <div class="confirmation" id="confirmationMessage">
+                Thank you. You have been added to the registry.
+            </div>
+
+            <a href="#" class="donate-btn" id="donateBtn">Support This Cause</a>
+        </div>
+
+        <!-- SOCIAL LINKS -->
+        <div class="social-links">
+            <h3>Follow Us</h3>
+            <div class="social-grid">
+                <a href="https://instagram.com/predictionjustice" target="_blank" class="social-link">
+                    <span class="social-platform">Instagram</span>
+                    <span class="social-handle">@predictionjustice</span>
+                </a>
+                <a href="https://x.com/pred_justice" target="_blank" class="social-link">
+                    <span class="social-platform">X</span>
+                    <span class="social-handle">@pred_justice</span>
+                </a>
+                <a href="https://facebook.com/predictionjustice" target="_blank" class="social-link">
+                    <span class="social-platform">Facebook</span>
+                    <span class="social-handle">Prediction Justice</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- COLLAPSIBLE ARGUMENT -->
+        <details>
+            <summary>[+] See the Historical & Moral Argument for Action</summary>
+            <div>
+                <h4>The Historical Record</h4>
+                <p><strong>1898: The Racist Origin</strong><br>
+                Louisiana's Constitutional Convention explicitly adopted non-unanimous jury verdicts to diminish Black jurors' power, stating the intent to establish 'white supremacy within the law.'</p>
+                <p><strong>2018: Voters Reject the Law</strong><br>
+                Louisiana voters overwhelmingly approved Amendment 2, ending non-unanimous verdicts for future trials.</p>
+                <p><strong>2020: Supreme Court Rules Unconstitutional</strong><br>
+                In <em>Ramos v. Louisiana</em>, the Court declared non-unanimous verdicts a violation of the 6th Amendment.</p>
+                <p><strong>Today: Hundreds Remain Imprisoned</strong><br>
+                Because the ruling was not made retroactive, hundreds are still incarcerated under a rule both the state and nation have rejected.</p>
+
+                <h4>Why Mass Clemency is the Solution</h4>
+                <p><strong>Faster:</strong> Resolves hundreds of cases immediately.<br>
+                <strong>More Just:</strong> Equal treatment, not outcomes based on who can afford appeals.</p>
+
+                <h4>The Governor's Power</h4>
+                <p>The executive clemency power exists for this precise purpose—to correct systemic failures of justice. It is a constitutional duty and a defining moral choice.</p>
+            </div>
+        </details>
+    </main>
+
+    <a href="#" class="admin-link" id="adminLink">View Data</a>
+
+    <!-- ADMIN MODAL -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Response Data</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Question 1: Yes</div>
+                    <div class="stat-value" id="q1Yes">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Question 1: No</div>
+                    <div class="stat-value" id="q1No">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Question 2: Yes</div>
+                    <div class="stat-value" id="q2Yes">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Question 2: No</div>
+                    <div class="stat-value" id="q2No">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Registry Submissions</div>
+                    <div class="stat-value" id="registryCount">0</div>
+                </div>
+            </div>
+
+            <h4>Registry Entries</h4>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody id="registryData">
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: #666;">No entries yet</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        let responses = {
+            q1: { yes: 0, no: 0 },
+            q2: { yes: 0, no: 0 }
+        };
+        let registryEntries = [];
+        let userAnswers = { q1: null, q2: null };
+
+        // Load data from storage
+        async function loadData() {
+            try {
+                const responsesData = await window.storage.get('prediction-justice-responses', true);
+                const registryData = await window.storage.get('prediction-justice-registry', true);
+                
+                if (responsesData) {
+                    responses = JSON.parse(responsesData.value);
+                }
+                if (registryData) {
+                    registryEntries = JSON.parse(registryData.value);
+                }
+            } catch (error) {
+                console.log('No existing data found');
+            }
+        }
+
+        // Save data to storage
+        async function saveData() {
+            try {
+                await window.storage.set('prediction-justice-responses', JSON.stringify(responses), true);
+                await window.storage.set('prediction-justice-registry', JSON.stringify(registryEntries), true);
+            } catch (error) {
+                console.error('Failed to save data:', error);
+            }
+        }
+
+        // Handle question responses
+        document.querySelectorAll('.response-btn').forEach(btn => {
+            btn.addEventListener('click', async function() {
+                const question = this.dataset.question;
+                const answer = this.dataset.answer;
+                
+                // Remove selection from sibling button
+                this.parentElement.querySelectorAll('.response-btn').forEach(b => {
+                    b.classList.remove('selected');
+                });
+                
+                // Add selection to clicked button
+                this.classList.add('selected');
+                
+                // Store user's answer
+                userAnswers[`q${question}`] = answer;
+                
+                // Update counts
+                responses[`q${question}`][answer]++;
+                await saveData();
+                
+                // Enable submit button if Q2 is "Yes"
+                checkSubmitButton();
+            });
+        });
+
+        // Check if submit button should be enabled
+        function checkSubmitButton() {
+            const submitBtn = document.getElementById('submitBtn');
+            if (userAnswers.q2 === 'yes') {
+                submitBtn.disabled = false;
+            } else {
+                submitBtn.disabled = true;
+            }
+        }
+
+        // Handle registry form
+        document.getElementById('registryForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            
+            const entry = {
+                name: name,
+                email: email,
+                phone: phone,
+                timestamp: new Date().toISOString(),
+                q1Answer: userAnswers.q1,
+                q2Answer: userAnswers.q2
+            };
+            
+            registryEntries.push(entry);
+            await saveData();
+            
+            this.style.display = 'none';
+            document.getElementById('confirmationMessage').style.display = 'block';
+        });
+
+        // Admin modal
+        document.getElementById('adminLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            updateAdminView();
+            document.getElementById('adminModal').style.display = 'block';
+        });
+
+        document.getElementById('closeModal').addEventListener('click', function() {
+            document.getElementById('adminModal').style.display = 'none';
+        });
+
+        // Donate button
+        document.getElementById('donateBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            // Replace with your actual donation link
+            const donationURL = 'https://donate.example.com'; // UPDATE THIS WITH YOUR ACTUAL DONATION LINK
+            window.open(donationURL, '_blank');
+        });
+
+        // Update admin view
+        function updateAdminView() {
+            document.getElementById('q1Yes').textContent = responses.q1.yes;
+            document.getElementById('q1No').textContent = responses.q1.no;
+            document.getElementById('q2Yes').textContent = responses.q2.yes;
+            document.getElementById('q2No').textContent = responses.q2.no;
+            document.getElementById('registryCount').textContent = registryEntries.length;
+            
+            const tbody = document.getElementById('registryData');
+            if (registryEntries.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: #666;">No entries yet</td></tr>';
+            } else {
+                tbody.innerHTML = registryEntries.map(entry => `
+                    <tr>
+                        <td>${entry.name}</td>
+                        <td>${entry.email}</td>
+                        <td>${entry.phone || 'N/A'}</td>
+                        <td>${new Date(entry.timestamp).toLocaleString()}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Initialize
+        loadData();
+    </script>
+</body>
+</html>
